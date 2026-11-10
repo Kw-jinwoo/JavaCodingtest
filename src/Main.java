@@ -1,4 +1,5 @@
 import BasicCollection.ArrayConcept;
+import BasicCollection.HashConcept;
 import BasicCollection.ListConcept;
 import BasicCollection.StackQueueConcept;
 import BasicCollection.StringConcept;
@@ -11,5 +12,7 @@ public class Main {
         StringConcept.StringPractice();
         StringConcept.StringBuilderPractice();
         StackQueueConcept.DequePractice();
+        HashConcept.HashSetPractice();
+        HashConcept.HashMapPractice();
     }
 }

@@ -2,7 +2,7 @@ package BasicCollection;
 
 import java.util.*;
 
-public class HashSetMapConcept {
+public class HashConcept {
     /// ================================
     /// HashSet - 집합
     //  - 중복이 제거되는 순서없는 동일 참조타입 변수집합
