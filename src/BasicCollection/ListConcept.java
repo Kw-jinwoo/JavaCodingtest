@@ -43,6 +43,7 @@ public class ListConcept {
                                                                             //    (참조값 복사이므로 "얕은복사"지만 Integer는 Immutable객체이므로 깊은복사효과!!)
         Integer[] IntArray = new Integer[]{3, 4, 2, 1, 5};
         List<Integer> IntList4 = new ArrayList<>(List.of(IntArray));        // 새로운 리스트객체 생성 & 참조값 전체복사 (얕은복사)
+        List<Integer> IntList5 = new ArrayList<>(IntList4.subList(0, 3));
     }
 
     // 2. List 삽입 및 삭제 & 접근 및 수정
@@ -57,12 +58,14 @@ public class ListConcept {
         IntList1.add(3);                                                    // 맨 마지막에 삽입 - O(1)
         IntList1.add(4);
         IntList1.add(5);
-        IntList1.add(1, 4);                                    // idx 1에 삽입 - O(N)
+        IntList1.add(1, 4);                                   // idx 1에 삽입 - O(N)
         IntList1.addAll(IntList2);                                          // 맨 마지막에 Collection<? extends E> 삽입
 
         // List 삭제
-        IntList1.remove(3);                                            // 해당위치 삭제 & 순서조정 - O(N)
-        IntList1.remove(Integer.valueOf(5));                              // 해당객체 처음부터 찾아서 1개삭제 & 순서조정 - O(N)
+        IntList1.remove(3);                                           // 해당위치 삭제 & 순서조정 - O(N)
+        IntList1.remove(Integer.valueOf(5));                              // 메서드 오버로딩
+        																	//  > "객체로 입력시" 원소를 찾아서 "1개삭제 & 순서조정" - O(N)
+        IntList1.remove((Integer)3);										// "객체로 입력된" 원소값 3을 찾아서 1개삭제 & 순서조정 - O(N)
         IntList2.clear();                                                   // 리스트 전체원소삭제 (초기화) - O(N)
 
         // List 접근
@@ -86,10 +89,10 @@ public class ListConcept {
         boolean isEmpty = IntList1.isEmpty();
 
         // List 객체탐색 - O(N)
-        boolean isContains = IntList1.contains(1);                          // Auto-boxing
+        boolean isContains = IntList1.contains(1);                          // Auto-boxing, 반드시 원소값으로 입력받아 처리함
 
         // List 인덱스탐색 - O(N)
-        int index = IntList1.indexOf(3);                                    // Auto-boxing
+        int index = IntList1.indexOf(3);                                    // Auto-boxing, 반드시 원소값으로 입력받아 처리함
     }
 
     // 4. List 정렬
@@ -119,9 +122,9 @@ public class ListConcept {
 
     // 5. Collections 메서드
     private static void collectionsMethod() {
-        Integer[] IntArray = new Integer[]{3, 2, 4, 1, 5};
+        Integer[] IntArray = new Integer[]{3, 2, 4, 1, 5, 10};
         List<Integer> IntList1 = new ArrayList<>(List.of(IntArray));
-        List<Integer> IntList2 = new ArrayList<>(List.of(0, 0, 0, 0, 0));
+        List<Integer> IntList2 = new ArrayList<>(List.of(10, 10, 0, 0, 0, 10));
 
         // List 정렬
         Collections.sort(IntList1);

@@ -28,8 +28,9 @@ public class ArrayConcept {
         // 기본형Array
         int[] intArr1 = new int[]{1, 2, 3, 4, 5};
         int lastElm = intArr1[intArr1.length - 1];                  // 마지막 원소값 접근
-        int[] intArr2 = Arrays.copyOf(intArr1, intArr1.length);     // 새로운 배열객체 생성 & 원소값 전체 복사
-        int[] intArr3 = Arrays.copyOfRange(intArr1, 2, 4); // "index 2부터 index 4-1"까지 부분 복사
+        int[] intArr2 = new int[5];                                 // 기본값(0)으로 채운 길이5 배열생성
+        int[] intArr3 = Arrays.copyOf(intArr1, intArr1.length);     // 새로운 배열객체 생성 & 원소값 전체 복사
+        int[] intArr4 = Arrays.copyOfRange(intArr1, 2, 4); // "index 2부터 index 3(4-1)"까지 부분 복사
 
         // 참조형Array
         Integer[] IntArr1 = new Integer[]{1, 2, 3, 4, 5};
@@ -65,12 +66,13 @@ public class ArrayConcept {
 
         // Array 크기비교 - O(N)
         int compareResult = Arrays.compare(intArr1, intArr2);       // 각 배열의 원소값 순회비교-O(N) > 배열 길이비교
-        System.out.println("배열크기비교 : " + compareResult);        // 음수의 경우 intArr1 < intArr2
+        System.out.println("배열크기비교 : " + compareResult);         // 음수의 경우 intArr1 < intArr2
                                                                     // 0의 경우 Arrays.equals(intArr1, intArr2)는 true
                                                                     // 양수의 경우 intArr1 > intArr2
 
         // Array 출력
-        System.out.println("배열출력 : " + Arrays.toString(intArr2));// 원소값 순회출력-O(N)
+        System.out.println("배열출력 : " + Arrays.toString(intArr2)); // 원소값 순회출력-O(N)
+                                                                    // > "[3, 4, 5, 6]" 으로 출력됨!
     }
 
     // 3. Array 정렬
@@ -93,7 +95,7 @@ public class ArrayConcept {
         int[] intArr3 = Arrays.stream(intArr2)
                 .boxed().sorted(Comparator.reverseOrder()).mapToInt(Integer::intValue).toArray();
 
-        // 참조형Array 커스텀 정렬
+        // 참조형Array 커스텀 정렬 (기본형Array 불가)
         Arrays.sort(IntArr2, (a, b) -> b - a);
             // 람다식 결과값 < 0 : a<b로 상태유지
             // 람다식 결과값 = 0 : a=b로 상태유지

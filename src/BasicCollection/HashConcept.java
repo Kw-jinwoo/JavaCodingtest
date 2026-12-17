@@ -11,7 +11,7 @@ public class HashConcept {
     //  - Collection(Array(List로변환), List, Set, Deque, PQ)간 초기화 가능!
     //  - 순회시 인덱싱 및 순서 불가
     /// ================================
-    /// TreeMap - 정렬된 집합
+    /// TreeSet - 정렬된 집합
     //  - 제공된 Comparator<> (기본적으로 오름차순)로 항상 값의 정렬상태를 유지
     //  - 순회시 정렬 순서에 따라 조회
     /// ================================
@@ -38,10 +38,10 @@ public class HashConcept {
     private static void HashSetControl() {
         Set<Integer> hashSet = new HashSet<>(List.of(1, 2, 3));
 
-        // HashSet 존재여부탐색 - O(1)
+        // HashSet 존재여부탐색 - O(1)**
         boolean isExists = hashSet.contains(1);
 
-        // HashSet 무작위탐색 - O(1)
+        // HashSet 무작위탐색 - O(1)**
         if (!hashSet.isEmpty()) {                                   // isEmpty 체크필수! 없으면 Exception
             int elm = hashSet.iterator().next();
         }
